@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>SportRent Pro — Dashboard</title>
+    <meta name="description"
+        content="Dashboard de administración para el sistema de renta de artículos deportivos SportRent Pro">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menú principal">
+            <!-- Brand -->
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                </div>
+                <div class="sidebar-brand-text">
+                    <span class="sidebar-brand-name">SportRent Pro</span>
+                    <span class="sidebar-brand-sub">Panel de Control 📊</span>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                        </svg>
+                    </span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="inventario.html" class="nav-item" id="nav-inventario">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                            <line x1="12" y1="22.08" x2="12" y2="12" />
+                        </svg>
+                    </span>
+                    <span class="nav-label">Inventario</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-config">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2" />
+                        </svg>
+                    </span>
+                    <span class="nav-label">Configuración</span>
+                </a>
+            </nav>
+
+            <!-- Admin Profile -->
+            <div class="sidebar-footer">
+                <div class="admin-card">
+                    <div class="admin-avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </div>
+                    <div class="admin-info">
+                        <span class="admin-name">Juan Pablo</span>
+                        <span class="admin-email">juanpablo@sportrent.com</span>
+                    </div>
+                </div>
+                <a href="index.html" class="logout-btn" id="btn-logout">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>Cerrar Sesión 👋</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===================== MAIN ===================== -->
+        <div class="main-wrapper">
+
+            <!-- Top Bar -->
+            <header class="topbar" role="banner">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()" aria-label="Abrir menú">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
+                    </button>
+                    <h1 class="topbar-title">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="page-content" role="main">
+
+                <!-- Welcome Banner -->
+                <section class="welcome-banner" aria-label="Bienvenida">
+                    <div class="welcome-text">
+                        <h2 class="welcome-title">¡Hola, Juan Pablo! 👋 ¿cómo va todo hoy?</h2>
+                        <p class="welcome-date" id="current-date">Hoy es martes, 14 de abril de 2026</p>
+                        <p class="welcome-sub">Todo bajo control — aquí tienes el resumen de hoy 📈</p>
+                    </div>
+                    <div class="welcome-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- Stats Cards -->
+                <section class="stats-grid" aria-label="Estadísticas principales">
+                    <article class="stat-card" id="stat-productos">
+                        <div class="stat-info">
+                            <p class="stat-label">Total Productos</p>
+                            <p class="stat-value">247</p>
+                            <p class="stat-change positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="18 15 12 9 6 15" />
+                                </svg>
+                                +12.5% <span>vs mes anterior</span>
+                            </p>
+                        </div>
+                        <div class="stat-icon" style="background: #1a3a2a;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#7ED321" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            </svg>
+                        </div>
+                    </article>
+                    <article class="stat-card" id="stat-rentas">
+                        <div class="stat-info">
+                            <p class="stat-label">Rentas Activas</p>
+                            <p class="stat-value">89</p>
+                            <p class="stat-change positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="18 15 12 9 6 15" />
+                                </svg>
+                                +23.1% <span>vs mes anterior</span>
+                            </p>
+                        </div>
+                        <div class="stat-icon" style="background: #0f2a3a;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                        </div>
+                    </article>
+                    <article class="stat-card" id="stat-stock">
+                        <div class="stat-info">
+                            <p class="stat-label">Stock Bajo</p>
+                            <p class="stat-value">12</p>
+                            <p class="stat-change negative">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                                -8.4% <span>vs mes anterior</span>
+                            </p>
+                        </div>
+                        <div class="stat-icon" style="background: #3a1a0a;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                        </div>
+                    </article>
+                    <article class="stat-card" id="stat-ingresos">
+                        <div class="stat-info">
+                            <p class="stat-label">Ingresos del Mes</p>
+                            <p class="stat-value">$45,230</p>
+                            <p class="stat-change positive">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="18 15 12 9 6 15" />
+                                </svg>
+                                +18.2% <span>vs mes anterior</span>
+                            </p>
+                        </div>
+                        <div class="stat-icon" style="background: #1a3a1a;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="#7ED321" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                        </div>
+                    </article>
+                </section>
+
+
+
+                <!-- Charts Row -->
+                <section class="charts-row" aria-label="Gráficas">
+
+                    <!-- Line Chart (Ingresos estáticos) -->
+                    <div class="chart-card" id="chart-ingresos-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="#7ED321" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                    <polyline points="17 6 23 6 23 12" />
+                                </svg>
+                                Ingresos del Año
+                            </h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%;" aria-label="Gráfica de ingresos anuales">
+                                <defs>
+                                    <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#7ED321" stop-opacity="0.30" />
+                                        <stop offset="100%" stop-color="#7ED321" stop-opacity="0.02" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Gridlines horizontales -->
+                                <line x1="48" y1="12" x2="528" y2="12" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="52" x2="528" y2="52" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="92" x2="528" y2="92" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="132" x2="528" y2="132" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="172" x2="528" y2="172" stroke="rgba(255,255,255,0.08)"
+                                    stroke-width="1" />
+
+                                <!-- Etiquetas eje Y -->
+                                <text x="44" y="16" text-anchor="end" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">50k</text>
+                                <text x="44" y="56" text-anchor="end" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">37k</text>
+                                <text x="44" y="96" text-anchor="end" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">25k</text>
+                                <text x="44" y="136" text-anchor="end" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">12k</text>
+                                <text x="44" y="176" text-anchor="end" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">0</text>
+
+                                <!-- Área de relleno degradado -->
+                                <path
+                                    d="M 48,146 C 69.8,146 69.8,137 92,137 C 113.8,137 113.8,127 135,127 C 156.8,127 156.8,134 179,134 C 200.8,134 200.8,114 222,114 C 243.8,114 243.8,102 266,102 C 287.8,102 287.8,111 310,111 C 331.8,111 331.8,86 353,86 C 374.8,86 374.8,73 397,73 C 418.8,73 418.8,50 440,50 C 461.8,50 461.8,38 484,38 C 505.8,38 505.8,27 528,27 L 528,172 L 48,172 Z"
+                                    fill="url(#lineGrad)" />
+
+                                <!-- Línea de datos suavizada -->
+                                <path
+                                    d="M 48,146 C 69.8,146 69.8,137 92,137 C 113.8,137 113.8,127 135,127 C 156.8,127 156.8,134 179,134 C 200.8,134 200.8,114 222,114 C 243.8,114 243.8,102 266,102 C 287.8,102 287.8,111 310,111 C 331.8,111 331.8,86 353,86 C 374.8,86 374.8,73 397,73 C 418.8,73 418.8,50 440,50 C 461.8,50 461.8,38 484,38 C 505.8,38 505.8,27 528,27"
+                                    fill="none" stroke="#7ED321" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+
+                                <!-- Puntos de datos -->
+                                <circle cx="48" cy="146" r="3.5" fill="#7ED321" />
+                                <circle cx="92" cy="137" r="3.5" fill="#7ED321" />
+                                <circle cx="135" cy="127" r="3.5" fill="#7ED321" />
+                                <circle cx="179" cy="134" r="3.5" fill="#7ED321" />
+                                <circle cx="222" cy="114" r="3.5" fill="#7ED321" />
+                                <circle cx="266" cy="102" r="3.5" fill="#7ED321" />
+                                <circle cx="310" cy="111" r="3.5" fill="#7ED321" />
+                                <circle cx="353" cy="86" r="3.5" fill="#7ED321" />
+                                <circle cx="397" cy="73" r="3.5" fill="#7ED321" />
+                                <circle cx="440" cy="50" r="3.5" fill="#7ED321" />
+                                <circle cx="484" cy="38" r="3.5" fill="#7ED321" />
+                                <circle cx="528" cy="27" r="4.5" fill="#7ED321" stroke="#111" stroke-width="2" />
+
+                                <!-- Etiqueta del último valor -->
+                                <text x="528" y="20" text-anchor="middle" fill="#7ED321" font-size="10"
+                                    font-weight="700" font-family="Inter,sans-serif">$45.2k</text>
+
+                                <!-- Etiquetas eje X -->
+                                <text x="48" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Ene</text>
+                                <text x="92" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Feb</text>
+                                <text x="135" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Mar</text>
+                                <text x="179" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Abr</text>
+                                <text x="222" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">May</text>
+                                <text x="266" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Jun</text>
+                                <text x="310" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Jul</text>
+                                <text x="353" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Ago</text>
+                                <text x="397" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Sep</text>
+                                <text x="440" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Oct</text>
+                                <text x="484" y="188" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Nov</text>
+                                <text x="528" y="188" text-anchor="middle" fill="#a0a0a0" font-size="10"
+                                    font-weight="600" font-family="Inter,sans-serif">Dic</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Donut Chart (Distribución por categoría) -->
+                    <div class="chart-card" id="chart-categoria-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="#7ED321" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                </svg>
+                                Por Categoría
+                            </h3>
+                        </div>
+                        <div class="chart-wrapper pie-wrapper">
+                            <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%;" aria-label="Distribución por categoría">
+
+                                <!-- Fondo gris del donut (track) -->
+                                <circle cx="100" cy="100" r="75" fill="none" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="28" />
+
+                                <!-- Segmento: Ciclismo 35% -->
+                                <circle cx="100" cy="100" r="75" fill="none" stroke="#7ED321" stroke-width="28"
+                                    stroke-dasharray="162.93 471.24" stroke-dashoffset="471.24"
+                                    transform="rotate(-90, 100, 100)" />
+                                <!-- Segmento: Fútbol 25% -->
+                                <circle cx="100" cy="100" r="75" fill="none" stroke="#38BDF8" stroke-width="28"
+                                    stroke-dasharray="115.81 471.24" stroke-dashoffset="306.31"
+                                    transform="rotate(-90, 100, 100)" />
+                                <!-- Segmento: Yoga 13% -->
+                                <circle cx="100" cy="100" r="75" fill="none" stroke="#EC4899" stroke-width="28"
+                                    stroke-dasharray="59.26 471.24" stroke-dashoffset="188.50"
+                                    transform="rotate(-90, 100, 100)" />
+                                <!-- Segmento: Tenis 14% -->
+                                <circle cx="100" cy="100" r="75" fill="none" stroke="#F97316" stroke-width="28"
+                                    stroke-dasharray="63.97 471.24" stroke-dashoffset="127.24"
+                                    transform="rotate(-90, 100, 100)" />
+                                <!-- Segmento: Natación 8% -->
+                                <circle cx="100" cy="100" r="75" fill="none" stroke="#A855F7" stroke-width="28"
+                                    stroke-dasharray="35.70 471.24" stroke-dashoffset="61.27"
+                                    transform="rotate(-90, 100, 100)" />
+                                <!-- Segmento: Otros 5% -->
+                                <circle cx="100" cy="100" r="75" fill="none" stroke="#64748B" stroke-width="28"
+                                    stroke-dasharray="21.56 471.24" stroke-dashoffset="23.57"
+                                    transform="rotate(-90, 100, 100)" />
+
+                                <!-- Texto central -->
+                                <text x="100" y="95" text-anchor="middle" fill="#ffffff" font-size="18"
+                                    font-weight="800" font-family="Inter,sans-serif">100%</text>
+                                <text x="100" y="112" text-anchor="middle" fill="#5a5a5a" font-size="10"
+                                    font-family="Inter,sans-serif">Categorías</text>
+
+                                <!-- Leyenda -->
+                                <circle cx="175" cy="52" r="5" fill="#7ED321" />
+                                <text x="184" y="56" fill="#a0a0a0" font-size="11"
+                                    font-family="Inter,sans-serif">Ciclismo <tspan fill="#ffffff" font-weight="600">35%
+                                    </tspan></text>
+
+                                <circle cx="175" cy="76" r="5" fill="#38BDF8" />
+                                <text x="184" y="80" fill="#a0a0a0" font-size="11" font-family="Inter,sans-serif">Fútbol
+                                    <tspan fill="#ffffff" font-weight="600">25%</tspan>
+                                </text>
+
+                                <circle cx="175" cy="100" r="5" fill="#EC4899" />
+                                <text x="184" y="104" fill="#a0a0a0" font-size="11" font-family="Inter,sans-serif">Yoga
+                                    <tspan fill="#ffffff" font-weight="600">13%</tspan>
+                                </text>
+
+                                <circle cx="175" cy="124" r="5" fill="#F97316" />
+                                <text x="184" y="128" fill="#a0a0a0" font-size="11" font-family="Inter,sans-serif">Tenis
+                                    <tspan fill="#ffffff" font-weight="600">14%</tspan>
+                                </text>
+
+                                <circle cx="175" cy="148" r="5" fill="#A855F7" />
+                                <text x="184" y="152" fill="#a0a0a0" font-size="11"
+                                    font-family="Inter,sans-serif">Natación <tspan fill="#ffffff" font-weight="600">8%
+                                    </tspan></text>
+
+                                <circle cx="175" cy="172" r="5" fill="#64748B" />
+                                <text x="184" y="176" fill="#a0a0a0" font-size="11" font-family="Inter,sans-serif">Otros
+                                    <tspan fill="#ffffff" font-weight="600">5%</tspan>
+                                </text>
+                            </svg>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Bottom Row: Top Products + Recent Activity -->
+                <section class="bottom-row" aria-label="Productos y actividad">
+
+                    <!-- Top Products -->
+                    <div class="products-card" id="products-card">
+                        <div class="card-header">
+                            <h3 class="section-title">🏆 Productos Más Rentados</h3>
+                        </div>
+                        <div class="products-list">
+                            <div class="product-item" id="product-1">
+                                <div class="product-img-wrap">
+                                    <img src="img/bicicleta.jpg" alt="Bicicleta de Montaña"
+                                        onerror="this.src=''; this.parentElement.innerHTML='🚵'">
+                                </div>
+                                <div class="product-details">
+                                    <p class="product-name">Bicicleta de Montaña</p>
+                                    <p class="product-rents">45 rentas este mes</p>
+                                </div>
+                                <div class="product-revenue">
+                                    <span class="revenue-amount">$3,240</span>
+                                    <span class="revenue-label">Ingresos</span>
+                                </div>
+                            </div>
+                            <div class="product-item" id="product-2">
+                                <div class="product-img-wrap">
+                                    <img src="img/balon.jpg" alt="Balón de Fútbol"
+                                        onerror="this.src=''; this.parentElement.innerHTML='⚽'">
+                                </div>
+                                <div class="product-details">
+                                    <p class="product-name">Balón de Fútbol</p>
+                                    <p class="product-rents">38 rentas este mes</p>
+                                </div>
+                                <div class="product-revenue">
+                                    <span class="revenue-amount">$1,520</span>
+                                    <span class="revenue-label">Ingresos</span>
+                                </div>
+                            </div>
+                            <div class="product-item" id="product-3">
+                                <div class="product-img-wrap">
+                                    <img src="img/raqueta.jpg" alt="Raqueta de Tenis"
+                                        onerror="this.src=''; this.parentElement.innerHTML='🎾'">
+                                </div>
+                                <div class="product-details">
+                                    <p class="product-name">Raqueta de Tenis</p>
+                                    <p class="product-rents">32 rentas este mes</p>
+                                </div>
+                                <div class="product-revenue">
+                                    <span class="revenue-amount">$2,880</span>
+                                    <span class="revenue-label">Ingresos</span>
+                                </div>
+                            </div>
+                            <div class="product-item" id="product-4">
+                                <div class="product-img-wrap">
+                                    <img src="img/patines.jpg" alt="Patines en Línea"
+                                        onerror="this.src=''; this.parentElement.innerHTML='⛸️'">
+                                </div>
+                                <div class="product-details">
+                                    <p class="product-name">Patines en Línea</p>
+                                    <p class="product-rents">27 rentas este mes</p>
+                                </div>
+                                <div class="product-revenue">
+                                    <span class="revenue-amount">$1,890</span>
+                                    <span class="revenue-label">Ingresos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="activity-card" id="activity-card">
+                        <div class="card-header">
+                            <h3 class="section-title">🔔 Actividad Reciente</h3>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item" id="activity-1">
+                                <div class="activity-icon green">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                    </svg>
+                                </div>
+                                <div class="activity-body">
+                                    <p class="activity-title">Nueva Renta: Bicicleta Montaña</p>
+                                    <p class="activity-detail">Cliente: Juan Pérez — 7 días</p>
+                                </div>
+                                <span class="activity-time">Hace 5 min</span>
+                            </div>
+                            <div class="activity-item" id="activity-2">
+                                <div class="activity-icon blue">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                        <polyline points="17 6 23 6 23 12" />
+                                    </svg>
+                                </div>
+                                <div class="activity-body">
+                                    <p class="activity-title">Devolución: Raqueta de Tenis</p>
+                                    <p class="activity-detail">Cliente: María García — A tiempo</p>
+                                </div>
+                                <span class="activity-time">Hace 15 min</span>
+                            </div>
+                            <div class="activity-item" id="activity-3">
+                                <div class="activity-icon orange">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <line x1="12" y1="8" x2="12" y2="12" />
+                                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                                    </svg>
+                                </div>
+                                <div class="activity-body">
+                                    <p class="activity-title">Alerta de Stock</p>
+                                    <p class="activity-detail">Balones de fútbol — Solo 3 disponibles</p>
+                                </div>
+                                <span class="activity-time">Hace 1 hora</span>
+                            </div>
+                            <div class="activity-item" id="activity-4">
+                                <div class="activity-icon green">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                    </svg>
+                                </div>
+                                <div class="activity-body">
+                                    <p class="activity-title">Nueva Renta: Patineta</p>
+                                    <p class="activity-detail">Cliente: Carlos López — 3 días</p>
+                                </div>
+                                <span class="activity-time">Hace 2 horas</span>
+                            </div>
+                            <div class="activity-item" id="activity-5">
+                                <div class="activity-icon purple">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="20 12 20 22 4 22 4 12" />
+                                        <rect x="2" y="7" width="20" height="5" />
+                                        <line x1="12" y1="22" x2="12" y2="7" />
+                                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                                    </svg>
+                                </div>
+                                <div class="activity-body">
+                                    <p class="activity-title">Nuevo Producto Agregado</p>
+                                    <p class="activity-detail">Kayak Deportivo — 5 unidades</p>
+                                </div>
+                                <span class="activity-time">Hace 4 horas</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+
+
+    <script>
+        // ── Current Date ──────────────────────────────────────────────
+        const dateEl = document.getElementById('current-date');
+        const now = new Date();
+        const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateStr = now.toLocaleDateString('es-MX', opts);
+        dateEl.textContent = 'Hoy es ' + dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+        // ── Sidebar Toggle ─────────────────────────────────────────────
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>
